@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/Guns-Bucks/',
+  base: '/Guns-Bucks-Game/',
 });
+
