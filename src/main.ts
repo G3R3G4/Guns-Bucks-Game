@@ -21,7 +21,7 @@ box(-10,1,0,2.2,2,6,crateMat);box(10,1,0,2.2,2,6,crateMat);
 box(-17,.8,-8,5,1.6,2,darkMat);box(-17,.8,8,5,1.6,2,darkMat);box(17,.8,-8,5,1.6,2,darkMat);box(17,.8,8,5,1.6,2,darkMat);
 for(const [x,z] of [[-5,-15],[5,-15],[-5,15],[5,15]] as number[][]){box(x,.6,z,3.2,1.2,2.4,crateMat);box(x,.22,z,3.4,.18,2.6,mat('#b3945b'));}
 // container props
-for(const z of [-17,17]){const c=box(0,1.4,z,7,2.8,3,mat('#52645f'));for(let x=-2.5;x<=2.6;x+=1){box(x,1.4,z+Math.sign(z)*1.53,.08,2.65,.04,mat('#718077'));}}
+for(const z of [-17,17]){box(0,1.4,z,7,2.8,3,mat('#52645f'));for(let x=-2.5;x<=2.6;x+=1){box(x,1.4,z+Math.sign(z)*1.53,.08,2.65,.04,mat('#718077'));}}
 // lamps, warning stripes and scenery silhouettes
 for(const x of [-21,21]){box(x,3,0,.22,6,.22,darkMat);const lamp=new THREE.Mesh(new THREE.BoxGeometry(.6,.2,.35),mat('#eab767'));lamp.position.set(x,5.8,0);scene.add(lamp);}
 const stripe=mat('#c28c43');for(let i=0;i<8;i++)box(-3+i*.85,.012,0,.32,.02,.5,stripe,false);
@@ -61,6 +61,7 @@ function update(dt:number){fireCooldown=Math.max(0,fireCooldown-dt);if(!active)r
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);update(dt);renderer.render(scene,camera);}animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();active=false;toast('ГРАФИКА ПЕРЕЗАПУСКАЕТСЯ');});
+
 
 
 
