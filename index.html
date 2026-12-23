@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d11" />
+    <meta name="description" content="Guns&Bucks — браузерный командный шутер от третьего лица." />
+    <title>Guns&Bucks — Blacksite</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+      <div class="grain"></div>
+      <header class="topbar"><a class="brand" href="#"><span class="brand-mark">G<span>&</span>B</span><span class="brand-name">GUNS<span>&</span>BUCKS<small>TACTICAL DIVISION</small></span></a><div class="top-center"><span class="live-dot"></span> СЕРВЕР EU · 24 MS</div><div class="profile"><span class="profile-rank">03</span><span>РЕКРУТ<small>ПРОФИЛЬ</small></span><span class="profile-avatar">R</span></div></header>
+      <section class="matchbar"><div class="mode-label"><span>РЕЖИМ</span><b>КОМАНДНЫЙ БОЙ</b><i>·</i><span>BLACKSITE / 04</span></div><div class="match-score"><div class="team-score blue-score"><span>СИНИЕ</span><b id="blue-score">0</b></div><div class="score-divider">—</div><div class="team-score red-score"><b id="red-score">0</b><span>КРАСНЫЕ</span></div></div><div class="match-clock"><span class="live-dot"></span><b id="clock">05:00</b><small>МАТЧ ИДЁТ</small></div></section>
+      <div class="reticle"><i></i><i></i><i></i><i></i><b></b></div><div class="hit-marker" id="hit-marker">×</div>
+      <aside class="team-feed" id="feed"></aside>
+      <div class="objective"><span class="objective-icon">◈</span><div><small>ЗАДАЧА ОТРЯДА</small><b>Набрать 10 очков</b></div><span class="objective-count" id="objective-count">0 / 10</span></div>
+      <div class="weapon-card"><div class="weapon-top"><span>ОСНОВНОЕ ОРУЖИЕ</span><span class="weapon-state">● АКТИВНО</span></div><div class="weapon-name">VX-9 <span>ВАРТА</span></div><div class="ammo"><b id="ammo">30</b><i>/</i><span id="reserve">90</span><small>ПАТРОНЫ</small></div><div class="ammo-track"><i id="ammo-track"></i></div><div class="weapon-hint">R <span>ПЕРЕЗАРЯДКА</span></div></div>
+      <div class="player-status"><div class="health-icon">＋</div><div class="health-info"><div><b id="health">100</b><small> ЗДОРОВЬЕ</small></div><div class="health-track"><i id="health-track"></i></div></div><div class="stamina"><span>ВЫНОСЛИВОСТЬ</span><i id="stamina-track"></i></div></div>
+      <div class="compass"><span>W</span><i></i><b id="compass-dir">N</b><i></i><span>E</span></div>
+      <div class="toast" id="toast"></div>
+      <section class="overlay" id="menu"><div class="menu-panel"><div class="eyebrow"><span class="live-dot"></span> TRAINING SIMULATION <span class="eyebrow-line"></span> #04</div><div class="hero-title">BLACK<span>SITE</span><b>01</b></div><p class="hero-copy">Отряд, цель достигнута. Выдвигаемся.</p><div class="briefing"><span class="brief-icon">⌖</span><div><small>ОПЕРАЦИЯ «ПЕРИМЕТР»</small><p>Командный бой · 4 × 4 · До 10 очков</p></div><span class="brief-arrow">↗</span></div><button id="start" class="start-button"><span>НАЧАТЬ ОПЕРАЦИЮ</span><b>→</b></button><div class="controls"><span><kbd>W A S D</kbd> ДВИЖЕНИЕ</span><span><kbd>SHIFT</kbd> БЕГ</span><span><kbd>ЛКМ</kbd> ОГОНЬ</span><span><kbd>ПКМ</kbd> ПРИЦЕЛ</span></div><div class="menu-foot"><span>СИМУЛЯЦИЯ ПРОТИВ БОТОВ</span><span>BUILD 0.1.4 <i>◆</i></span></div></div></section>
+      <div class="pause-badge" id="pause-badge"><b>ПАУЗА</b><span>Нажми, чтобы вернуться</span></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
